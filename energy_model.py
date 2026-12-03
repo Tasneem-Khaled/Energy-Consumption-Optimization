@@ -4,7 +4,7 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyNAZq9YfAIN5/R0+Dx5HRF/",
+      "authorship_tag": "ABX9TyPxMjvQRWSgJzFvCs7hSUQZ",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -28,13 +28,36 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 1,
+      "source": [
+        "%%writefile energy_model.py"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "rGXLq0PxJs8i",
+        "outputId": "4899a83e-9b43-4f1b-f172-df1a0ad130f7"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Overwriting energy_model.py\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 13,
       "metadata": {
         "colab": {
           "base_uri": "https://localhost:8080/"
         },
         "id": "nhrEm4a89rkW",
-        "outputId": "2aa4af00-174e-4611-b752-19dc6c6acbed"
+        "outputId": "2858897e-780e-4c56-9f8c-c5ab570ed549"
       },
       "outputs": [
         {
@@ -59,15 +82,15 @@
           "base_uri": "https://localhost:8080/"
         },
         "id": "7wVZUK7x-Li1",
-        "outputId": "380e36c3-bdf0-4571-f731-d9b0dc6831d3"
+        "outputId": "fa8e8fe7-0bbf-45b1-cc99-d6b00ee928d5"
       },
-      "execution_count": 2,
+      "execution_count": 14,
       "outputs": [
         {
           "output_type": "stream",
           "name": "stdout",
           "text": [
-            "/content/Energy-Consumption-Optimization\n"
+            "/content/Energy-Consumption-Optimization/Energy-Consumption-Optimization\n"
           ]
         }
       ]
@@ -83,7 +106,7 @@
       "metadata": {
         "id": "4rPv28II-av_"
       },
-      "execution_count": 3,
+      "execution_count": 15,
       "outputs": []
     },
     {
@@ -100,7 +123,7 @@
       "metadata": {
         "id": "6_uApTgm-Gld"
       },
-      "execution_count": 4,
+      "execution_count": 16,
       "outputs": []
     },
     {
@@ -111,7 +134,7 @@
       "metadata": {
         "id": "xoUzveFr-j_o"
       },
-      "execution_count": 5,
+      "execution_count": 17,
       "outputs": []
     },
     {
@@ -129,7 +152,7 @@
       "metadata": {
         "id": "K1ZlkWSx-jJb"
       },
-      "execution_count": 6,
+      "execution_count": 18,
       "outputs": []
     },
     {
@@ -144,9 +167,9 @@
           "base_uri": "https://localhost:8080/"
         },
         "id": "tu4q4rz7_DDU",
-        "outputId": "3ef7012c-10b8-413a-d172-b63d5f7f1fc5"
+        "outputId": "459352c4-9249-429e-8310-f6178c32f735"
       },
-      "execution_count": 7,
+      "execution_count": 19,
       "outputs": [
         {
           "output_type": "stream",
@@ -263,7 +286,7 @@
       "metadata": {
         "id": "NXX3Vpu6CZDy"
       },
-      "execution_count": 8,
+      "execution_count": 20,
       "outputs": []
     },
     {
@@ -325,9 +348,9 @@
           "height": 286
         },
         "id": "Ii70u-FfHzn6",
-        "outputId": "140df227-6f00-421b-a2fa-83d10a650fe8"
+        "outputId": "c1cff9eb-bf14-4664-cd98-6b612511d78b"
       },
-      "execution_count": 9,
+      "execution_count": 21,
       "outputs": [
         {
           "output_type": "display_data",
@@ -344,7 +367,7 @@
             ],
             "text/html": [
               "\n",
-              "  <div id=\"df-466a443c-ee56-48f3-bdf2-adb921a56b5a\" class=\"colab-df-container\">\n",
+              "  <div id=\"df-e5b9f19c-a1fd-4714-befe-439aedd5dd8d\" class=\"colab-df-container\">\n",
               "    <div>\n",
               "<style scoped>\n",
               "    .dataframe tbody tr th:only-of-type {\n",
@@ -433,7 +456,7 @@
               "    <div class=\"colab-df-buttons\">\n",
               "\n",
               "  <div class=\"colab-df-container\">\n",
-              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-466a443c-ee56-48f3-bdf2-adb921a56b5a')\"\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-e5b9f19c-a1fd-4714-befe-439aedd5dd8d')\"\n",
               "            title=\"Convert this dataframe to an interactive table.\"\n",
               "            style=\"display:none;\">\n",
               "\n",
@@ -485,12 +508,12 @@
               "\n",
               "    <script>\n",
               "      const buttonEl =\n",
-              "        document.querySelector('#df-466a443c-ee56-48f3-bdf2-adb921a56b5a button.colab-df-convert');\n",
+              "        document.querySelector('#df-e5b9f19c-a1fd-4714-befe-439aedd5dd8d button.colab-df-convert');\n",
               "      buttonEl.style.display =\n",
               "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
               "\n",
               "      async function convertToInteractive(key) {\n",
-              "        const element = document.querySelector('#df-466a443c-ee56-48f3-bdf2-adb921a56b5a');\n",
+              "        const element = document.querySelector('#df-e5b9f19c-a1fd-4714-befe-439aedd5dd8d');\n",
               "        const dataTable =\n",
               "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
               "                                                    [key], {});\n",
@@ -510,7 +533,7 @@
               "  </div>\n",
               "\n",
               "\n",
-              "  <div id=\"id_62b9af62-fefa-433f-91e4-62585368eeca\">\n",
+              "  <div id=\"id_cd018c48-fba1-47b9-b7c5-13921343643f\">\n",
               "    <style>\n",
               "      .colab-df-generate {\n",
               "        background-color: #E8F0FE;\n",
@@ -554,7 +577,7 @@
               "    <script>\n",
               "      (() => {\n",
               "      const buttonEl =\n",
-              "        document.querySelector('#id_62b9af62-fefa-433f-91e4-62585368eeca button.colab-df-generate');\n",
+              "        document.querySelector('#id_cd018c48-fba1-47b9-b7c5-13921343643f button.colab-df-generate');\n",
               "      buttonEl.style.display =\n",
               "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
               "\n",
@@ -661,9 +684,9 @@
           "height": 143
         },
         "id": "kAFcSmgkC7jO",
-        "outputId": "6aa10563-bf72-433f-c1cf-a9340229b81c"
+        "outputId": "685fb7ee-c33b-4a64-ee33-e70a774ddbf6"
       },
-      "execution_count": 10,
+      "execution_count": 22,
       "outputs": [
         {
           "output_type": "display_data",
@@ -676,7 +699,7 @@
             ],
             "text/html": [
               "\n",
-              "  <div id=\"df-0ce5560f-c59c-48e7-b42f-0192bd4bf41c\" class=\"colab-df-container\">\n",
+              "  <div id=\"df-b0b9b4ce-c2af-48dc-89f3-d3b70051f06a\" class=\"colab-df-container\">\n",
               "    <div>\n",
               "<style scoped>\n",
               "    .dataframe tbody tr th:only-of-type {\n",
@@ -741,7 +764,7 @@
               "    <div class=\"colab-df-buttons\">\n",
               "\n",
               "  <div class=\"colab-df-container\">\n",
-              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-0ce5560f-c59c-48e7-b42f-0192bd4bf41c')\"\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-b0b9b4ce-c2af-48dc-89f3-d3b70051f06a')\"\n",
               "            title=\"Convert this dataframe to an interactive table.\"\n",
               "            style=\"display:none;\">\n",
               "\n",
@@ -793,12 +816,12 @@
               "\n",
               "    <script>\n",
               "      const buttonEl =\n",
-              "        document.querySelector('#df-0ce5560f-c59c-48e7-b42f-0192bd4bf41c button.colab-df-convert');\n",
+              "        document.querySelector('#df-b0b9b4ce-c2af-48dc-89f3-d3b70051f06a button.colab-df-convert');\n",
               "      buttonEl.style.display =\n",
               "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
               "\n",
               "      async function convertToInteractive(key) {\n",
-              "        const element = document.querySelector('#df-0ce5560f-c59c-48e7-b42f-0192bd4bf41c');\n",
+              "        const element = document.querySelector('#df-b0b9b4ce-c2af-48dc-89f3-d3b70051f06a');\n",
               "        const dataTable =\n",
               "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
               "                                                    [key], {});\n",
@@ -818,7 +841,7 @@
               "  </div>\n",
               "\n",
               "\n",
-              "  <div id=\"id_d40b486d-834b-41b0-ac41-42dbcaa49092\">\n",
+              "  <div id=\"id_a96d1003-34b7-4239-a87b-97f47454eea4\">\n",
               "    <style>\n",
               "      .colab-df-generate {\n",
               "        background-color: #E8F0FE;\n",
@@ -862,7 +885,7 @@
               "    <script>\n",
               "      (() => {\n",
               "      const buttonEl =\n",
-              "        document.querySelector('#id_d40b486d-834b-41b0-ac41-42dbcaa49092 button.colab-df-generate');\n",
+              "        document.querySelector('#id_a96d1003-34b7-4239-a87b-97f47454eea4 button.colab-df-generate');\n",
               "      buttonEl.style.display =\n",
               "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
               "\n",
@@ -969,9 +992,9 @@
           "height": 635
         },
         "id": "IT_GJ_c86Vfp",
-        "outputId": "a1276fcb-8797-48a2-edc5-cb49366105af"
+        "outputId": "17ebeb23-1325-4320-9c3b-6ceea9a03657"
       },
-      "execution_count": 11,
+      "execution_count": 23,
       "outputs": [
         {
           "output_type": "display_data",
