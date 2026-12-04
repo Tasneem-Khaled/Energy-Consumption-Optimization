@@ -144,7 +144,8 @@ results_df = pd.DataFrame({
         shared_model["baseline"] * prices,
     "Optimized Cost":
         x_opt * prices
-})display(results_df.round(3))
+})
+display(results_df.round(3))
 
 hour_index = 17
 p_hour = prices[hour_index]
