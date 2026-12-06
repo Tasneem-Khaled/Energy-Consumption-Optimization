@@ -19,22 +19,23 @@ def build_non_convex_model(day_info):
 
 def check_non_convex_model(problem):
     print("--- Non-Convex Model Check ---")
-    print("Objective curvature:", problem.objective.expr.curvature)
-
+    curvature = problem.objective.expr.curvature
     is_dcp = problem.is_dcp()
-
-    print("Is DCP:", is_dcp)
-
-    if not is_dcp:
-        print("The objective is non-convex.")
-        print("CVXPY cannot solve this problem using DCP rules.")
+    status = None
+    dcp_error = None
 
     try:
         problem.solve()
-        print("Solver status:", problem.status)
+        status = problem.status
     except cp.error.DCPError as error:
-        print("Expected DCP Error:")
-        print(error)
+        dcp_error = str(error)
+
+    return {
+        "curvature": curvature,
+        "is_dcp": is_dcp,
+        "status": status,
+        "dcp_error": dcp_error
+    }
 
 def plot_concave_function():
     price = 16
@@ -69,7 +70,13 @@ def test_one_day():
     day_data = weekly_data[0]
     print("Testing date:", day_data['Date'])
     problem, x = build_non_convex_model(day_data)
-    check_non_convex_model(problem)
+    results = check_non_convex_model(problem)
+    print("--- Results ---")
+    print("Objective curvature:", results["curvature"])
+    print("Is DCP:", results["is_dcp"])
+    print("Solver status:", results["status"])
+    if results["dcp_error"]:
+        print("Expected DCP Error:", results["dcp_error"])
 
 if __name__ == "__main__":
     print("Non-Convex Model Demonstration")
