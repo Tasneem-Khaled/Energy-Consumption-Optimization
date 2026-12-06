@@ -90,16 +90,7 @@ def main():
 
     df = calculate_energy_cost(df)
 
-    get_consumption_summary(df)
-
-    plot_hourly_consumption(df)
-
-    plot_daily_consumption(df)
-
     weekly_data = prepare_weekly_data(df)
 
     return df, weekly_data
 
-
-if __name__ == "__main__":
-    df, weekly_data = main()
