@@ -37,62 +37,6 @@ def calculate_energy_cost(df):
 
     return df
 
-
-def get_consumption_summary(df):
-    idmax = df['Consumption_Wh'].idxmax()
-    idmin = df['Consumption_Wh'].idxmin()
-
-    maxHour = df.loc[idmax]
-    minHour = df.loc[idmin]
-
-    print("Peak Consumption:")
-    print(maxHour)
-
-    print("Minimum Consumption:")
-    print(minHour)
-
-    print(df['Price_per_kWh'].value_counts().sort_index())
-
-
-def plot_hourly_consumption(df):
-    plt.figure(figsize=(12, 6))
-
-    plt.plot(df['DateTime'], df['Consumption_Wh'])
-
-    plt.title('Hourly Electricity Consumption')
-    plt.xlabel('Date and Time')
-    plt.ylabel('Consumption (Wh)')
-
-    plt.xticks(rotation=45)
-    plt.grid(True)
-
-    plt.tight_layout()
-    plt.show()
-
-
-def plot_daily_consumption(df):
-    dates = df['Date'].unique()
-
-    daily_energy = []
-
-    for day in dates:
-        day_data = df[df['Date'] == day]
-        daily_energy.append(day_data['Consumption_Wh'].sum())
-
-    plt.figure(figsize=(10, 5))
-
-    plt.bar(dates, daily_energy)
-
-    plt.title('Daily Electricity Consumption')
-    plt.xlabel('Date')
-    plt.ylabel('Consumption (Wh)')
-
-    plt.xticks(rotation=45)
-
-    plt.tight_layout()
-    plt.show()
-
-
 def prepare_weekly_data(df):
     weekly_data = []
 
