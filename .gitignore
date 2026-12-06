@@ -182,3 +182,14 @@ cython_debug/
 
 .idea/
 *.iml
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
